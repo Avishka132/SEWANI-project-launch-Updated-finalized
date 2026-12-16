@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#063b9e" />
+  <meta name="description" content="Official SEWANI.lk digital platform launch experience." />
+  <title>SEWANI.lk | Official Launch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- First screen: same SEWANI launch poster; only the button label changes -->
+  <section class="coming-soon-screen" id="comingSoonScreen" aria-label="SEWANI coming soon">
+    <button class="launch-button" id="comingSoonButton" type="button">
+      <span aria-hidden="true">▶</span> COMING SOON...
+    </button>
+    <button
+  id="hiddenLaunchButton"
+  type="button"
+  aria-hidden="true"
+  tabindex="-1"
+  style="display:none;">
+  Hidden Launch
+</button>
+  </section>
+
+  <!-- Second screen: existing SEWANI launch poster and launch button -->
+  <main class="launch-screen" id="launchScreen" hidden>
+    <section class="welcome-content" id="welcomeContent" aria-live="polite">
+      
+      <div class="welcome-platform" aria-hidden="true"></div>
+      <button class="launch-button" id="launchButton" type="button">
+        <span aria-hidden="true">▶</span> LAUNCH SEWANI.LK
+      </button>
+      <p class="button-caption">OFFICIAL WEBSITE LAUNCH CEREMONY</p>
+    </section>
+
+    <section class="grand-reveal" id="grandReveal" hidden aria-live="polite">
+      <div class="ambient-circle" aria-hidden="true"></div>
+      <div class="light-beam light-beam-left" aria-hidden="true"></div>
+      <div class="light-beam light-beam-right" aria-hidden="true"></div>
+      <div class="particle-wave particle-wave-left" aria-hidden="true"></div>
+      <div class="particle-wave particle-wave-right" aria-hidden="true"></div>
+
+      <div class="reveal-content">
+        <div class="reveal-logo-panel">
+          <img src="assets/sewani-logo.webp" alt="සේවානි" class="reveal-logo" />
+        </div>
+        <div class="reveal-domain">S E W A N I <span>. L K</span></div>
+        <div class="reveal-divider" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+
+        <p class="reveal-kicker">A NEW DIGITAL EXPERIENCE</p>
+        <h2>The Future is <em>Now.</em></h2>
+        <p class="reveal-description">
+          Welcome to SEWANI.lk — your digital connection to services and products.
+        </p>
+
+        <div class="reveal-countdown">
+          <p class="reveal-countdown-label">SEWANI.LK OPENS IN</p>
+          <div class="countdown-orbit">
+            <div class="reveal-countdown-number" id="revealCountdownNumber">10</div>
+          </div>
+          <p class="reveal-countdown-status" id="revealCountdownStatus">GET READY</p>
+          <div class="reveal-progress-track" aria-hidden="true">
+            <div class="reveal-progress-bar" id="revealProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-floor" aria-hidden="true">
+        <div class="floor-ring floor-ring-one"></div>
+        <div class="floor-ring floor-ring-two"></div>
+      </div>
+
+      <footer class="reveal-footer">
+        <strong>SEWANI.LK</strong><i></i>
+        <span>CONNECTING PEOPLE</span><i></i>
+        <span>SERVICES</span><i></i>
+        <span>PRODUCTS</span>
+      </footer>
+    </section>
+
+    <div id="launchShade" aria-hidden="true"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

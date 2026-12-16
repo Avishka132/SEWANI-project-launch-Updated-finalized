@@ -1,0 +1,1088 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --navy: #03266f;
+  --blue: #0647b8;
+  --blue-light: #087cf0;
+  --cyan: #27d9ff;
+  --gold: #ffbd25;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--white);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: #03266f;
+}
+
+button { font: inherit; }
+
+.launch-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(16, 105, 224, .92), rgba(4, 62, 157, .96) 52%, #03266f 100%);
+}
+
+
+
+.launch-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    background-image: url("assets/launch-poster.webp");
+
+    /* Show the complete image without cropping */
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    background-color: #03266f;
+
+    opacity: 1;
+    filter: none;
+}
+
+
+.launch-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(130deg, transparent 0 16%, rgba(37, 142, 255, .10) 16.1% 27%, transparent 27.1% 73%, rgba(37, 142, 255, .10) 73.1% 84%, transparent 84.1%),
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 15, 60, .18) 100%);
+}
+
+.welcome-content {
+  width: min(100%, 1450px);
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 22px 26px;
+  z-index: 1;
+  animation: welcomeIn .9s ease both;
+}
+
+.welcome-orbit {
+  position: absolute;
+  z-index: -1;
+  width: min(74vw, 1050px);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  border: 1px solid rgba(44, 211, 255, .48);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(0, 185, 255, .12), inset 0 0 20px rgba(0, 185, 255, .04);
+}
+
+
+.welcome-logo {
+    width: clamp(180px, 25vw, 320px);
+    height: 100px;
+    object-fit: contain;
+    object-position: center center;
+    margin-top: 10px;
+    overflow: visible;
+}
+
+.eyebrow {
+  margin: 0 0 17px;
+  color: #ffd34e;
+  font-size: clamp(11px, 1.15vw, 16px);
+  font-weight: 800;
+  letter-spacing: .28em;
+}
+
+.welcome-brand {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 108px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -.055em;
+  text-shadow: 0 5px 0 rgba(0, 20, 70, .2), 0 10px 28px rgba(0, 15, 55, .25);
+}
+.welcome-brand span { color: var(--gold); }
+.welcome-brand b { color: #fff; }
+
+.welcome-divider, .reveal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #ffd34e;
+  font-size: 24px;
+  margin: 17px 0 22px;
+}
+.welcome-divider i, .reveal-divider i {
+  display: block;
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f6c13d);
+}
+.welcome-divider i:last-child, .reveal-divider i:last-child {
+  background: linear-gradient(90deg, #f6c13d, transparent);
+}
+
+.welcome-content h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.1vw, 61px);
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-shadow: 0 4px 18px rgba(0, 19, 68, .25);
+}
+.welcome-content h1 span { color: var(--gold); }
+
+.welcome-description {
+  max-width: 900px;
+  margin: 19px auto 0;
+  color: rgba(255,255,255,.95);
+  font-size: clamp(14px, 1.5vw, 20px);
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(0, 20, 70, .3);
+}
+
+.welcome-platform {
+  position: absolute;
+  z-index: -1;
+  width: min(76%, 930px);
+  height: 72px;
+  left: 50%;
+  bottom: 8.5%;
+  transform: translateX(-50%);
+  border: 2px solid rgba(39, 220, 255, .9);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0, 207, 255, .7), 0 0 38px rgba(0, 170, 255, .28), inset 0 0 18px rgba(0, 197, 255, .15);
+}
+
+
+.launch-button {
+    position: relative;
+    z-index: 2;
+
+    min-width: min(420px, 88vw);
+    margin-top: 31px;
+    padding: 19px 36px;
+
+    border: 3px solid #f2ea01 !important;
+    outline: 2px solid #f7ff02;
+    outline-offset: 2px;
+
+    border-radius: 999px;
+
+    color: #ffff00;
+    background: linear-gradient(
+        180deg,
+        #0eabb6 0%,
+        #08b0db 100%
+    );
+
+    /* Enhanced highlight */
+    box-shadow:
+        0 0 0 3px rgb(234, 255, 0),
+        0 0 15px rgba(214, 225, 5, 0.65),
+        0 0 35px rgba(238, 255, 0, 0.45),
+        0 8px 22px rgba(170, 196, 7, 0.3);
+
+    font-size: clamp(16px, 1.9vw, 24px);
+    font-weight: 900;
+    letter-spacing: .09em;
+
+    cursor: pointer;
+    transition: box-shadow .25s ease;
+}
+
+.launch-button:hover {
+    box-shadow:
+        0 0 0 4px rgba(234, 255, 0, 0.22),
+        0 0 22px rgba(255, 255, 0, 0.85),
+        0 0 45px rgba(212, 255, 0, 0.65),
+        0 10px 25px rgba(92, 100, 0, 0.35);
+}
+
+.launch-button:active {
+    transform: none !important;
+}
+
+.launch-button span {
+    margin-right: 12px;
+}
+
+
+
+.grand-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(15, 103, 220, .96), rgba(3, 47, 133, .98) 54%, #022466 100%);
+  animation: revealIn .9s ease both;
+}
+.grand-reveal[hidden] { display: none; }
+
+.ambient-circle {
+  position: absolute;
+  width: min(72vw, 1050px);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -53%);
+  border: 1px solid rgba(43, 210, 255, .55);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(0, 190, 255, .12), inset 0 0 22px rgba(0, 190, 255, .04);
+}
+.light-beam {
+  position: absolute;
+  width: 35vw;
+  height: 100vh;
+  top: 0;
+  opacity: .12;
+  background: linear-gradient(90deg, transparent, #39cfff, transparent);
+  filter: blur(35px);
+  transform: rotate(25deg);
+}
+.light-beam-left { left: -18%; }
+.light-beam-right { right: -18%; transform: rotate(-25deg); }
+
+.particle-wave {
+  position: absolute;
+  bottom: 12%;
+  width: 42%;
+  height: 23%;
+  opacity: .36;
+  background-image: radial-gradient(circle, #6feaff 1.3px, transparent 1.7px);
+  background-size: 13px 13px;
+  mask-image: radial-gradient(ellipse at center, #000 5%, transparent 70%);
+}
+.particle-wave-left { left: -7%; transform: rotate(13deg) skewY(12deg); }
+.particle-wave-right { right: -7%; transform: rotate(-13deg) skewY(-12deg); }
+
+.reveal-content {
+  position: relative;
+  z-index: 2;
+  width: min(94%, 1050px);
+  padding: 20px 16px 90px;
+}
+.reveal-logo-panel {
+  width: 210px;
+  height: 88px;
+  margin: 0 auto 2px;
+  display: grid;
+  place-items: center;
+}
+.reveal-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 12, 45, .35));
+}
+.reveal-domain {
+  color: #fff;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-weight: 800;
+  letter-spacing: .5em;
+  margin-top: 2px;
+}
+.reveal-domain span { color: var(--gold); }
+.reveal-divider { margin: 13px 0 18px; }
+.reveal-kicker {
+  margin: 0 0 17px;
+  color: #ffdc73;
+  font-size: clamp(11px, 1.2vw, 16px);
+  font-weight: 800;
+  letter-spacing: .28em;
+}
+.reveal-content h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -.045em;
+}
+.reveal-content h2 em {
+  color: var(--gold);
+  font-style: italic;
+}
+.reveal-description {
+  max-width: 850px;
+  margin: 17px auto 0;
+  font-size: clamp(14px, 1.45vw, 19px);
+  line-height: 1.6;
+  color: rgba(255,255,255,.94);
+}
+.reveal-countdown { margin-top: 28px; }
+.reveal-countdown-label {
+  margin: 0 0 14px;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-weight: 900;
+  letter-spacing: .34em;
+}
+.countdown-orbit {
+  width: clamp(120px, 15vw, 180px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 2px solid #ffd24a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 12px rgba(255, 194, 42, .6), inset 0 0 25px rgba(255, 194, 42, .08);
+  position: relative;
+}
+.countdown-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(255, 210, 74, .24);
+  border-radius: 50%;
+}
+.reveal-countdown-number {
+  color: #ffca3a;
+  font-size: clamp(65px, 9vw, 105px);
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 0 24px rgba(255, 190, 35, .28);
+}
+.reveal-countdown-status {
+  margin: 15px 0 0;
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 900;
+  letter-spacing: .32em;
+}
+.reveal-progress-track {
+  width: min(470px, 72vw);
+  height: 9px;
+  border-radius: 99px;
+  margin: 20px auto 0;
+  overflow: hidden;
+  background: rgba(255,255,255,.22);
+}
+.reveal-progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffae20, #ffe16b);
+  box-shadow: 0 0 12px rgba(255, 196, 53, .55);
+  transition: width 1s linear;
+}
+.reveal-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: min(78%, 1100px);
+  height: 75px;
+  transform: translateX(-50%);
+}
+.floor-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(38, 215, 255, .9);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(0, 200, 255, .55);
+}
+.floor-ring-two { inset: 13px 8%; border-width: 1px; opacity: .55; }
+.reveal-footer {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  right: 10px;
+  bottom: 2.1%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: rgba(255,255,255,.9);
+  font-size: clamp(9px, .85vw, 12px);
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.reveal-footer strong { color: #ffda68; }
+.reveal-footer i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffd04a;
+}
+
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealIn {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes flash {
+  0% { opacity: 0; }
+  25% { opacity: .45; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  .welcome-content { padding: 20px 14px; }
+  .welcome-orbit { width: 112vw; }
+  .welcome-logo { height: 76px; width: 180px; }
+  .eyebrow { letter-spacing: .18em; margin-bottom: 13px; }
+  .welcome-divider { margin: 12px 0 17px; }
+  .welcome-content h1 { font-size: clamp(28px, 7.2vw, 42px); }
+  .welcome-description { max-width: 94%; margin-top: 14px; }
+  .welcome-platform { width: 96%; height: 62px; bottom: 10%; }
+  .launch-button { margin-top: 25px; padding: 16px 18px; letter-spacing: .055em; }
+  .button-caption { letter-spacing: .14em; }
+  .reveal-content { padding-bottom: 115px; }
+  .reveal-logo-panel { height: 70px; width: 170px; }
+  .reveal-domain { letter-spacing: .3em; }
+  .reveal-countdown { margin-top: 20px; }
+  .reveal-floor { bottom: 7%; width: 95%; height: 55px; }
+  .reveal-footer { gap: 7px; letter-spacing: .1em; bottom: 1.5%; }
+}
+
+/* =========================================
+   CLEAN LAUNCH PAGE DESIGN
+   ========================================= */
+
+/* Remove unnecessary decorative effects */
+.welcome-orbit,
+.welcome-platform {
+    display: none !important;
+}
+
+.launch-screen::after {
+    content: "";
+    position: absolute;
+    inset: auto 8% 2%;
+    height: 16%;
+    z-index: 2;
+    pointer-events: none;
+
+    /* Simple highlight around bottom partner logos */
+    border: 2px solid #ffffff;
+    border-radius: 18px;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Remove background decorative overlays */
+.launch-screen {
+    background: #03266f;
+}
+
+.launch-screen::before {
+    filter: none;
+    opacity: 1;
+}
+
+/* =========================================
+   MOVE LAUNCH BUTTON BELOW THE LAPTOP
+   ========================================= */
+
+.launch-button {
+    position: absolute !important;
+
+    left: 50%;
+    top: 80%;
+    transform: translate(-50%, -50%);
+
+    margin: 0 !important;
+    min-width: min(420px, 85vw);
+
+    border: none;
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #073b91;
+
+    box-shadow: none !important;
+
+    z-index: 5;
+    transition: none !important;
+}
+
+/* Remove hover and click effects */
+.launch-button:hover,
+.launch-button:active {
+    transform: translate(-50%, -50%) !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* Remove extra caption */
+.button-caption {
+    display: none !important;
+}
+
+/* Remove unnecessary flash */
+#launchShade.flash {
+    animation: none !important;
+}
+
+/* =========================================
+   REMOVE COUNTDOWN PAGE DECORATIONS
+   ========================================= */
+
+.ambient-circle,
+.light-beam,
+.particle-wave,
+.reveal-floor {
+    display: none !important;
+}
+
+.grand-reveal {
+    box-shadow: none !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .launch-button {
+        top: 79%;
+        min-width: 85vw;
+    }
+
+    .launch-screen::after {
+        left: 3%;
+        right: 3%;
+        bottom: 2%;
+        height: 16%;
+        border-radius: 12px;
+    }
+}
+
+/* ==========================================
+   SEWANI LAUNCH PAGE - FINAL FIX
+   ========================================== */
+
+/* 1. Remove bottom rectangle and all extra decorations */
+.launch-screen::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.welcome-orbit,
+.welcome-platform {
+    display: none !important;
+}
+
+/* 2. Keep original poster colors and proportions */
+.launch-screen::before {
+    background-image: url("assets/launch-poster.webp");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 1;
+    filter: none;
+}
+
+/* 3. Position launch button below laptop */
+.welcome-content {
+    position: relative;
+    min-height: 100vh;
+}
+
+.launch-button {
+    position: absolute !important;
+    left: 50% !important;
+    top: 79% !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    margin: 0 !important;
+    min-width: 420px;
+    max-width: 88vw;
+
+    background: #ffffff !important;
+    color: #073b91 !important;
+
+    border: none !important;
+    border-radius: 50px !important;
+
+    /* Button highlight only */
+    box-shadow: 0 4px 18px rgba(0, 30, 100, 0.25) !important;
+
+    transition: box-shadow 0.25s ease !important;
+}
+
+/* 4. Subtle hover highlight */
+.launch-button:hover {
+    transform: translate(-50%, -50%) !important;
+
+    box-shadow:
+        0 0 14px rgb(242, 255, 0),
+        0 4px 20px rgba(0,60,150,0.3) !important;
+}
+
+/* No blinking on click */
+.launch-button:active {
+    transform: translate(-50%, -50%) !important;
+}
+
+.button-caption {
+    display: none !important;
+}
+
+/* 5. Remove flash effect */
+#launchShade.flash {
+    animation: none !important;
+}
+
+/* 6. Remove countdown decorative effects */
+.ambient-circle,
+.light-beam,
+.particle-wave,
+.reveal-floor {
+    display: none !important;
+}
+
+/* 7. Mobile layout */
+@media (max-width: 700px) {
+    .launch-button {
+        top: 79% !important;
+        min-width: 85vw;
+        padding: 15px 18px;
+    }
+}
+
+
+/* Launch Button - Blue Theme */
+
+.launch-button {
+    background: linear-gradient(
+        180deg,
+        #1685ff 0%,
+        #0647b8 100%
+    ) !important;
+
+    color: #e5ff00 !important;
+
+    border: 3px solid #ffffff !important;
+    outline: 2px solid #087cf0;
+    outline-offset: 2px;
+
+    border-radius: 999px;
+
+    box-shadow:
+        0 0 15px rgba(0, 124, 240, 0.65),
+        0 0 30px rgba(0, 124, 240, 0.35),
+        0 6px 18px rgba(0, 20, 80, 0.3) !important;
+
+    transition: box-shadow 0.25s ease !important;
+}
+
+.launch-button:hover {
+    background: linear-gradient(
+        180deg,
+        #2997ff,
+        #0754d1
+    ) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 0 22px rgba(0, 150, 255, 0.85),
+        0 0 40px rgba(0, 120, 255, 0.55) !important;
+
+    transform: translate(-50%, -50%) !important;
+}
+
+
+/* ==========================================
+   NEW FIRST SCREEN - COMING SOON
+   Existing launch page and countdown remain unchanged.
+   ========================================== */
+
+.launch-screen[hidden],
+.coming-soon-screen[hidden] {
+  display: none !important;
+}
+
+.coming-soon-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 28px 20px;
+  text-align: center;
+  color: #fff;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(13, 91, 202, .96), rgba(4, 48, 132, .98) 58%, #022466 100%);
+}
+
+.coming-soon-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(2, 35, 105, .78), rgba(2, 35, 105, .86)),
+    url("assets/launch-poster.webp") center / cover no-repeat;
+  opacity: .48;
+}
+
+.coming-soon-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(76vw, 900px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(44, 211, 255, .55);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(0, 190, 255, .15), inset 0 0 25px rgba(0, 190, 255, .05);
+  pointer-events: none;
+}
+
+.coming-soon-logo {
+  width: clamp(145px, 18vw, 235px);
+  max-height: 112px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 7px 12px rgba(0, 12, 45, .4));
+}
+
+.coming-soon-eyebrow {
+  margin: 4px 0 15px;
+  color: #ffd34e;
+  font-size: clamp(11px, 1.2vw, 16px);
+  font-weight: 800;
+  letter-spacing: .28em;
+}
+
+.coming-soon-brand {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.05em;
+  text-shadow: 0 6px 22px rgba(0, 15, 55, .3);
+}
+
+.coming-soon-brand span {
+  color: #ffbd25;
+}
+
+.coming-soon-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+  color: #ffd34e;
+  font-size: 23px;
+}
+
+.coming-soon-divider i {
+  display: block;
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f6c13d);
+}
+
+.coming-soon-divider i:last-child {
+  background: linear-gradient(90deg, #f6c13d, transparent);
+}
+
+.coming-soon-screen h2 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 54px);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-shadow: 0 4px 18px rgba(0, 19, 68, .3);
+}
+
+.coming-soon-screen h2 span {
+  color: #ffbd25;
+}
+
+.coming-soon-description {
+  max-width: 760px;
+  margin: 19px auto 28px;
+  color: rgba(255,255,255,.94);
+  font-size: clamp(14px, 1.45vw, 19px);
+  line-height: 1.6;
+}
+
+.coming-soon-button {
+  min-width: min(390px, 88vw);
+  padding: 18px 30px;
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  color: #073b91;
+  background: linear-gradient(180deg, #fff 0%, #eaf5ff 100%);
+  box-shadow: 0 0 20px rgba(255,255,255,.5), 0 0 42px rgba(0,190,255,.42), 0 8px 22px rgba(0,16,62,.28);
+  font-size: clamp(16px, 1.8vw, 23px);
+  font-weight: 900;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.coming-soon-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 26px rgba(255,255,255,.72), 0 0 55px rgba(0,210,255,.62);
+}
+
+.coming-soon-button:active {
+  transform: translateY(1px);
+}
+
+.coming-soon-caption {
+  margin: 15px 0 0;
+  color: rgba(255,255,255,.78);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .24em;
+}
+
+@media (max-width: 700px) {
+  .coming-soon-screen { padding: 22px 14px; }
+  .coming-soon-glow { width: 112vw; }
+  .coming-soon-logo { width: 155px; max-height: 85px; }
+  .coming-soon-eyebrow { letter-spacing: .16em; }
+  .coming-soon-divider { margin: 14px 0 18px; }
+  .coming-soon-description { max-width: 94%; margin: 15px auto 23px; }
+  .coming-soon-button { padding: 16px 20px; letter-spacing: .07em; }
+}
+
+
+/* ==========================================
+   FIRST SCREEN - MATCH THE ORIGINAL POSTER
+   Only the button wording changes to COMING SOON...
+   ========================================== */
+
+.coming-soon-screen[hidden],
+.launch-screen[hidden] {
+    display: none !important;
+}
+
+.coming-soon-screen {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    background: #03266f;
+    z-index: 10;
+}
+
+.coming-soon-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("assets/launch-poster.webp");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 1;
+}
+
+/* Reuse the exact launch button design and placement from the second screen. */
+.coming-soon-screen .launch-button {
+    position: absolute !important;
+    left: 50% !important;
+    top: 79% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    min-width: 420px;
+    max-width: 88vw;
+    z-index: 5;
+}
+
+.coming-soon-screen .launch-button:hover {
+    transform: translate(-50%, -50%) !important;
+}
+
+@media (max-width: 700px) {
+    .coming-soon-screen .launch-button {
+        top: 79% !important;
+        min-width: 85vw;
+        padding: 15px 18px;
+    }
+}
+
+/* ==========================================
+   COMING SOON BUTTON - MATCH POSTER BUTTON
+   Keep the button in place; no pop/bounce on hover or click.
+   ========================================== */
+.coming-soon-screen .coming-soon-button {
+    position: absolute !important;
+    left: 50% !important;
+    top: 79% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    min-width: 420px;
+    max-width: 88vw;
+    padding: 18px 30px;
+    border: 3px solid #ffffff !important;
+    outline: 2px solid #087cf0;
+    outline-offset: 2px;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #1685ff 0%, #0647b8 100%) !important;
+    color: #e5ff00 !important;
+    box-shadow:
+        0 0 15px rgba(0, 124, 240, 0.65),
+        0 0 30px rgba(0, 124, 240, 0.35),
+        0 6px 18px rgba(0, 20, 80, 0.3) !important;
+    font-size: clamp(16px, 1.9vw, 24px);
+    font-weight: 900;
+    letter-spacing: .09em;
+    cursor: pointer;
+    transition: none !important;
+}
+
+.coming-soon-screen .coming-soon-button:hover,
+.coming-soon-screen .coming-soon-button:active,
+.coming-soon-screen .coming-soon-button:focus-visible {
+    transform: translate(-50%, -50%) !important;
+    filter: none !important;
+    box-shadow:
+        0 0 15px rgba(0, 124, 240, 0.65),
+        0 0 30px rgba(0, 124, 240, 0.35),
+        0 6px 18px rgba(0, 20, 80, 0.3) !important;
+}
+
+.coming-soon-screen .coming-soon-caption {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .coming-soon-screen .coming-soon-button {
+        top: 79% !important;
+        min-width: 85vw;
+        padding: 15px 18px;
+        letter-spacing: .055em;
+    }
+}
+
+/* GOLD RUNNING LIGHT - CLOCKWISE */
+
+@property --gold-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.coming-soon-screen .launch-button {
+    position: absolute !important;
+    isolation: isolate;
+}
+
+.coming-soon-screen .launch-button::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    padding: 5px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 6;
+
+    background: conic-gradient(
+        from var(--gold-angle),
+        transparent 0deg 300deg,
+        #b8860b 315deg,
+        #ffd700 330deg,
+        #fce701 340deg,
+        #ffd700 350deg,
+        transparent 360deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#0455d8 0 0) content-box,
+        linear-gradient(#1100ff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: goldLightTravel 2s linear infinite;
+}
+
+@keyframes goldLightTravel {
+    to {
+        --gold-angle: 360deg;
+    }
+}
+
+.countdown-orbit.circle-blink {
+    animation: goldCircleBlink 2s ease-in-out infinite;
+}
+
+@keyframes goldCircleBlink {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(255, 194, 42, 0.6);
+    }
+
+    50% {
+        opacity: 0;
+        box-shadow:
+            0 0 35px rgba(255, 215, 0, 0.95),
+            0 0 55px rgba(255, 190, 35, 0.65);
+    }
+}
+/* Smooth fade-out animation */
+
+.grand-reveal.fade-out {
+    animation: revealFadeOut 3s ease forwards;
+}
+
+@keyframes revealFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* Fade out the COMPLETE launch screen */
+.launch-screen.final-fade-out {
+    opacity: 0 !important;
+    transition: opacity 1.2s ease-in-out !important;
+    pointer-events: none !important;
+}
